@@ -28,6 +28,8 @@ jobs:
           cat /tmp/parts/app.tar.gz.part-* | tar xzf - -C _site
           rm -f _site/README.md _site/.gitignore
           gh release download app-files -R "$GITHUB_REPOSITORY" -p 'index.html' -D _site --clobber || true
+          gh release download app-files -R "$GITHUB_REPOSITORY" -p 'ip.js' -D _site/data --clobber || true
+          gh release download app-files -R "$GITHUB_REPOSITORY" -p 'indopak.woff2' -D _site/fonts --clobber || true
           ls _site
 
       - uses: actions/configure-pages@v5
